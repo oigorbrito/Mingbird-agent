@@ -53,8 +53,10 @@ Tempos são aproximados e variam bastante entre execuções.
 | Modelo | Execução | Visíveis | Ocultos | Tempo aprox. |
 |---|---|---|---|---|
 | FrogNano-4B-2609 Q4_K_M | r1 | 8/8 | 3/5 | ~24 min (1411 s) |
+| FrogNano-4B-2609 Q4_K_M | r2 | 8/8 | 5/5 | ~27 min (1635 s) |
+| FrogNano-4B-2609 Q4_K_M | r3 | 8/8 | 3/5 | ~23 min (1402 s) |
 
-As duas falhas ocultas são de **tipo**, não de regra: o código devolve `Decimal` onde o resto do projeto usa `float`. Os valores estão corretos (CENTRO-OESTE: frete 20,70; arredondamento: subtotal 0,13, total 10,13). Isso é uma diferença de interface e deve ser registrado separado de erro de regra.
+Nas rodadas 1 e 3, as duas falhas ocultas (CENTRO-OESTE e arredondamento) são de **tipo** na rodada 1, onde o código devolve `Decimal` no lugar de `float`; a rodada 3 tem as mesmas falhas, e ainda não foi verificada pelo mesmo critério. Na rodada 2, o tipo saiu certo e os 5 ocultos passaram. Os valores estão corretos (CENTRO-OESTE: frete 20,70; arredondamento: subtotal 0,13, total 10,13). Isso é uma diferença de interface e deve ser registrado separado de erro de regra.
 
 ## Pendências
 
