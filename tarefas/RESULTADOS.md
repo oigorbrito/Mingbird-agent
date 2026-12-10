@@ -48,6 +48,14 @@ Tempos são aproximados e variam bastante entre execuções.
 | FrogNano-4B-2609 Q4_K_M | r3 | 10/10 | 4/4 | ~26 min (1555 s) |
 | Aider, outros | — | pendente | pendente | — |
 
+## Tarefa de frete (8 visíveis, 5 ocultos)
+
+| Modelo | Execução | Visíveis | Ocultos | Tempo aprox. |
+|---|---|---|---|---|
+| FrogNano-4B-2609 Q4_K_M | r1 | 8/8 | 3/5 | ~24 min (1411 s) |
+
+As duas falhas ocultas são de **tipo**, não de regra: o código devolve `Decimal` onde o resto do projeto usa `float`. Os valores estão corretos (CENTRO-OESTE: frete 20,70; arredondamento: subtotal 0,13, total 10,13). Isso é uma diferença de interface e deve ser registrado separado de erro de regra.
+
 ## Pendências
 
 - FrogNano na tarefa de pedidos: 3 de 3 execuções completas, com hash dos testes igual ao original. Na nuvem, o servidor llama-cpp responde 500 após a primeira chamada de ferramenta, então esse caminho não vale.
