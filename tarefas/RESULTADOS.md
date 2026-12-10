@@ -30,6 +30,8 @@ Tempos são aproximados e variam bastante entre execuções.
 | lfm2.5-2.6b | r1 | 5/7 | 3/4 | ~29 min |
 | ministral-3:3b | r1 | 2/7 | 0/4 | ~43 min |
 | FrogNano-4B-2609 Q4_K_M | r1 | 7/7 | 4/4 | ~16 min (994 s) |
+| FrogNano-4B-2609 Q4_K_M | r2 | 7/7 | 4/4 | ~33 min (1971 s) |
+| FrogNano-4B-2609 Q4_K_M | r3 | 7/7 | 4/4 | ~18 min (1098 s) |
 
 ## Tarefa de reservas (10 visíveis, 4 ocultos)
 
@@ -45,7 +47,7 @@ Tempos são aproximados e variam bastante entre execuções.
 
 ## Pendências
 
-- FrogNano na tarefa de pedidos: falta confirmar que os testes não foram alterados (hash) e repetir mais duas execuções. Na nuvem, o servidor llama-cpp responde 500 após a primeira chamada de ferramenta, então esse caminho não vale.
+- FrogNano na tarefa de pedidos: 3 de 3 execuções completas, com hash dos testes igual ao original. Na nuvem, o servidor llama-cpp responde 500 após a primeira chamada de ferramenta, então esse caminho não vale.
 - FrogNano na tarefa de reservas.
 - Aider com `qwen3.5:9b-q4_K_M` nas tarefas de pedidos e reservas. Sem loop de testes próprio, então mede o harness inteiro.
 - Bateria de reservas para os candidatos novos.
