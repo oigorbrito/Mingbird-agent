@@ -43,12 +43,15 @@ Tempos são aproximados e variam bastante entre execuções.
 | qwen3.5:9b-q4_K_M | 1 | 10/10 | 2/4 | 24h, 2h |
 | qwen3.5:9b-q4_K_M | r2 | 10/10 | 3/4 | 2h |
 | qwen3.5:9b-q4_K_M | r3 | 10/10 | 2/4 | 24h, 2h |
-| FrogNano, Aider, outros | — | pendente | pendente | — |
+| FrogNano-4B-2609 Q4_K_M | r1 | 10/10 | 4/4 | ~27 min (1640 s) |
+| FrogNano-4B-2609 Q4_K_M | r2 | 10/10 | 4/4 | ~32 min (1894 s) |
+| FrogNano-4B-2609 Q4_K_M | r3 | 10/10 | 4/4 | ~26 min (1555 s) |
+| Aider, outros | — | pendente | pendente | — |
 
 ## Pendências
 
 - FrogNano na tarefa de pedidos: 3 de 3 execuções completas, com hash dos testes igual ao original. Na nuvem, o servidor llama-cpp responde 500 após a primeira chamada de ferramenta, então esse caminho não vale.
-- FrogNano na tarefa de reservas.
+- Aider na tarefa de pedidos e de reservas.
 - Aider com `qwen3.5:9b-q4_K_M` nas tarefas de pedidos e reservas. Sem loop de testes próprio, então mede o harness inteiro.
 - Bateria de reservas para os candidatos novos.
 - Execuções com `AGENT_TEMP=0`, para verificar se a variação entre execuções cai.
