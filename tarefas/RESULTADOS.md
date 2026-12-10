@@ -14,7 +14,7 @@ Tempos são aproximados e variam bastante entre execuções.
 | ministral-3:3b | 6/6 | |
 | nemotron-3-nano:4b | 5/6 | falhou na finalização |
 | phi4-mini:3.8b | 0/6 | repete a definição da ferramenta em vez de chamá-la |
-| FrogNano-4B-2609 Q4_K_M | 5/6 | só llama-cpp na nuvem; falha em T3 por aspas no texto |
+| FrogNano-4B-2609 Q4_K_M | 6/6 (Ollama, execução na máquina do usuário) | ~9 tok/s; na nuvem por llama-cpp, 5/6 |
 
 ## Tarefa de pedidos (7 visíveis, 4 ocultos)
 
@@ -29,7 +29,7 @@ Tempos são aproximados e variam bastante entre execuções.
 | qwen2.5-coder:7b | r1 | 5/7 | 3/4 | ~10 min |
 | lfm2.5-2.6b | r1 | 5/7 | 3/4 | ~29 min |
 | ministral-3:3b | r1 | 2/7 | 0/4 | ~43 min |
-| FrogNano-4B-2609 | — | pendente | pendente | — |
+| FrogNano-4B-2609 Q4_K_M | r1 | 7/7 | 4/4 | ~16 min (994 s) |
 
 ## Tarefa de reservas (10 visíveis, 4 ocultos)
 
@@ -45,7 +45,8 @@ Tempos são aproximados e variam bastante entre execuções.
 
 ## Pendências
 
-- FrogNano-4B-2609 na tarefa de pedidos, pelo Ollama (`hf.co/bartowski/FrogNano-4B-2609-GGUF:Q4_K_M`). Não rodou na nuvem: o servidor llama-cpp responde 500 após a primeira chamada de ferramenta.
+- FrogNano na tarefa de pedidos: falta confirmar que os testes não foram alterados (hash) e repetir mais duas execuções. Na nuvem, o servidor llama-cpp responde 500 após a primeira chamada de ferramenta, então esse caminho não vale.
+- FrogNano na tarefa de reservas.
 - Aider com `qwen3.5:9b-q4_K_M` nas tarefas de pedidos e reservas. Sem loop de testes próprio, então mede o harness inteiro.
 - Bateria de reservas para os candidatos novos.
 - Execuções com `AGENT_TEMP=0`, para verificar se a variação entre execuções cai.
