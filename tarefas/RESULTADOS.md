@@ -1,0 +1,51 @@
+# Resultados da bateria de modelos locais
+
+Hardware: GPU NVIDIA GTX 1650 (4 GB VRAM), 16 GB RAM, Windows. Agente: `ollama_agent.py`.
+Tempos são aproximados e variam bastante entre execuções.
+
+## Probe de chamadas de ferramenta (6 tarefas)
+
+| Modelo | Válidas | Observação |
+|---|---|---|
+| qwen3.5:4b | 18/18 (3 execuções) | Ollama |
+| qwen3.5:9b-q4_K_M | 6/6 | Ollama |
+| qwen2.5-coder:7b | 6/6 | chamadas vêm como JSON no texto; o agente lê esse formato |
+| lfm2.5-2.6b (Q4_K_M) | 6/6 | ~66 tok/s |
+| ministral-3:3b | 6/6 | |
+| nemotron-3-nano:4b | 5/6 | falhou na finalização |
+| phi4-mini:3.8b | 0/6 | repete a definição da ferramenta em vez de chamá-la |
+| FrogNano-4B-2609 Q4_K_M | 5/6 | só llama-cpp na nuvem; falha em T3 por aspas no texto |
+
+## Tarefa de pedidos (7 visíveis, 4 ocultos)
+
+| Modelo | Execução | Visíveis | Ocultos | Tempo aprox. |
+|---|---|---|---|---|
+| qwen3.5:9b-q4_K_M | 1 | 7/7 | 4/4 | ~75 min |
+| qwen3.5:9b-q4_K_M | r1 | 7/7 | 4/4 | ~44 min |
+| qwen3.5:9b-q4_K_M | r2 | 7/7 | 4/4 | ~29 min |
+| qwen3.5:4b | 1 | 7/7 | 3/4 | ~40 min |
+| qwen3.5:4b | r1 | 7/7 | 3/4 | ~15 min |
+| qwen3.5:4b | r2 | 7/7 | 3/4 | ~41 min |
+| qwen2.5-coder:7b | r1 | 5/7 | 3/4 | ~10 min |
+| lfm2.5-2.6b | r1 | 5/7 | 3/4 | ~29 min |
+| ministral-3:3b | r1 | 2/7 | 0/4 | ~43 min |
+| FrogNano-4B-2609 | — | pendente | pendente | — |
+
+## Tarefa de reservas (10 visíveis, 4 ocultos)
+
+| Modelo | Execução | Visíveis | Ocultos | Falhas ocultas |
+|---|---|---|---|---|
+| qwen3.5:4b | 1 | 10/10 | 4/4 | — |
+| qwen3.5:4b | r2 | 10/10 | 1/4 | 2h, 4h e um terceiro |
+| qwen3.5:4b | r3 | 10/10 | 1/4 | 2h, 4h e um terceiro |
+| qwen3.5:9b-q4_K_M | 1 | 10/10 | 2/4 | 24h, 2h |
+| qwen3.5:9b-q4_K_M | r2 | 10/10 | 3/4 | 2h |
+| qwen3.5:9b-q4_K_M | r3 | 10/10 | 2/4 | 24h, 2h |
+| FrogNano, Aider, outros | — | pendente | pendente | — |
+
+## Pendências
+
+- FrogNano-4B-2609 na tarefa de pedidos, pelo Ollama (`hf.co/bartowski/FrogNano-4B-2609-GGUF:Q4_K_M`). Não rodou na nuvem: o servidor llama-cpp responde 500 após a primeira chamada de ferramenta.
+- Aider com `qwen3.5:9b-q4_K_M` nas tarefas de pedidos e reservas. Sem loop de testes próprio, então mede o harness inteiro.
+- Bateria de reservas para os candidatos novos.
+- Execuções com `AGENT_TEMP=0`, para verificar se a variação entre execuções cai.
