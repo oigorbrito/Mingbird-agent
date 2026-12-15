@@ -65,3 +65,20 @@ Nas rodadas 1 e 3, as duas falhas ocultas (CENTRO-OESTE e arredondamento) são d
 - Aider com `qwen3.5:9b-q4_K_M` nas tarefas de pedidos e reservas. Sem loop de testes próprio, então mede o harness inteiro.
 - Bateria de reservas para os candidatos novos.
 - Execuções com `AGENT_TEMP=0`, para verificar se a variação entre execuções cai.
+
+## mini-swe-agent 2.4.6 com FrogNano (Ollama, Windows) — inválido por ambiente
+
+Três tentativas na tarefa de pedidos. Nenhuma avalia o modelo.
+
+- **Tentativa com conexão recusada (WinError 10061):** Ollama parado. Não conta.
+- **Tentativa com erro 500 do Ollama:** o modelo fez uma correção no carrinho (acúmulo de quantidade), depois o servidor recusou uma chamada `bash` com JSON incompleto (`unexpected end of JSON input`). Resultado parcial em `D:\projetos\pedidos_mini`: visíveis 6/7, ocultos 1/4.
+- **Tentativa de 18 passos (nova):** o agente não leu `RULES.md` nem `tests/`. Causas observadas na saída:
+  - O shell é cmd.exe, não bash. Mensagens "'head' não é reconhecido como um comando interno..." e "'cat' não é reconhecido..." mostram isso. `find` chamou o `find.exe` do Windows ("Acesso negado").
+  - Comandos multilinha com `python3 -c "..."` são cortados no primeiro `\n` pelo cmd.exe. Saem vazios com código 0, e o modelo leu isso como arquivo vazio.
+  - `python3` funciona em uma linha (o modelo listou o diretório e o cwd corretamente).
+  - Heredoc (`<<EOF`) não existe no cmd.exe.
+  - No passo 18, o modelo executou `python3` sem argumentos, que abre um REPL interativo.
+
+**Conclusão:** o mini-swe-agent, na configuração atual, não roda de forma confiável no Windows nativo, porque o template pede bash e o executor usa cmd.exe. A falha vem do ambiente e do harness, não da capacidade do FrogNano. O erro 500 do Ollama com JSON de chamada incompleto é um problema separado, que aparece no mesmo caminho de chamada estruturada.
+
+**Para um teste justo:** rodar o mini-swe-agent dentro do WSL2 (Ubuntu), com `bash` real, apontando para o Ollama do Windows. Enquanto isso não for feito, o harness de referência para o FrogNano continua sendo o Mingbird.
