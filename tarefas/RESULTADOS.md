@@ -81,4 +81,13 @@ Três tentativas na tarefa de pedidos. Nenhuma avalia o modelo.
 
 **Conclusão:** o mini-swe-agent, na configuração atual, não roda de forma confiável no Windows nativo, porque o template pede bash e o executor usa cmd.exe. A falha vem do ambiente e do harness, não da capacidade do FrogNano. O erro 500 do Ollama com JSON de chamada incompleto é um problema separado, que aparece no mesmo caminho de chamada estruturada.
 
-**Para um teste justo:** rodar o mini-swe-agent dentro do WSL2 (Ubuntu), com `bash` real, apontando para o Ollama do Windows. Enquanto isso não for feito, o harness de referência para o FrogNano continua sendo o Mingbird.
+**Corrida no WSL2 (Ubuntu, bash real, mini 2.4.6, FrogNano Q4_K_M via Ollama 0.40.22 no Windows, modo espelhado):**
+- O ambiente ficou válido: o shell é bash, o pytest funciona no venv e a base dá 2 falhas e 5 passando, igual ao Windows.
+- O agente leu o `RULES.md` e o código, mas na etapa de edição deixou `carrinho.py` pior: `add()` passou a fazer `self.itens[sku] += qtd` sem inicializar a chave, com `KeyError` em todo SKU novo. Resultado no pytest visível: 5 falhas e 2 passando.
+- O Ollama voltou a retornar 500 (`invalid tool call arguments for "bash": unexpected end of JSON input`) e o `mini` entrou em loop de retentativas. A corrida foi interrompida.
+
+**Decisão (2026-12-15):** o mini-swe-agent 2.4.6 não é viável com o FrogNano Q4_K_M via Ollama. Foram três tentativas: Windows com Ollama parado (não conta), Windows com erro 500 e 18 passos sem leitura (ambiente cmd.exe), e WSL com erro 500 e edição que quebrou o código. O erro 500 aparece no caminho de chamada estruturada, então o problema está na combinação de servidor e modelo, não no shell.
+
+**Harness adotado para o FrogNano neste PC: Mingbird.** Evidência: pedidos 3 de 3 execuções completas; reservas 3 de 3 execuções completas; frete 2 de 3 (a terceira falhou só por tipo, `Decimal`, com valores corretos).
+
+O roteiro `tarefas/WSL_MINI_SWE.md` fica como registro do procedimento, sem recomendação de uso.
