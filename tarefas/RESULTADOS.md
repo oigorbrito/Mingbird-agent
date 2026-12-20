@@ -91,3 +91,17 @@ Três tentativas na tarefa de pedidos. Nenhuma avalia o modelo.
 **Harness adotado para o FrogNano neste PC: Mingbird.** Evidência: pedidos 3 de 3 execuções completas; reservas 3 de 3 execuções completas; frete 2 de 3 (a terceira falhou só por tipo, `Decimal`, com valores corretos).
 
 O roteiro `tarefas/WSL_MINI_SWE.md` fica como registro do procedimento, sem recomendação de uso.
+
+## nano-harness (TroyJLorents-GH, ~970 linhas, 3 ferramentas) + FrogNano Q4_K_M via Ollama — tarefa pedidos (WSL2)
+
+Configuração: `nano run "<task>" --base-url http://127.0.0.1:11434/v1 --model hf.co/bartowski/FrogNano-4B-2609-GGUF:Q4_K_M --max-iterations 30`, cópia limpa de `tarefas/pedidos/projeto` por execução, Ollama 0.40.22 no Windows, modo espelhado. Testes visíveis: 7 casos. Ocultos: 4 casos (`testes_ocultos/test_oculto.py`).
+
+| Execução | Visíveis | Ocultos | Parada | Erro |
+|---|---|---|---|---|
+| r1 | 7/7 | 3/4 | `error` após 11 iterações | `model returned 3 consecutive empty turns` |
+| r2 | 6/7 | 1/4 | `error` após 7 iterações | `500 llama-server returned invalid tool call arguments for "edit_file": unexpected end of JSON input` |
+
+- r1: corrigiu `add()` (soma quantidades) e o desconto (`>=`). Falha oculta: `test_arredondamento_comercial_meio_sobe` (0,125 deve virar 0,13; `pedido.py` continuou com `round()`, que dá 0,12). A regra 5 do `RULES.md` não foi aplicada, mesmo com `pedido.py` lido.
+- r2: corrigiu só `add()`. `desconto.py` ficou com `>` e falharam 3 dos 4 ocultos. O erro de JSON na chamada de `edit_file` interrompeu a execução.
+- Padrão: as duas execuções terminaram em erro de parada, não em conclusão verificada. Ambas usaram o mesmo caminho de chamada estruturada de ferramenta que já tinha falhado com o mini-swe-agent.
+- Comparação: Mingbird, pedidos 3/3 execuções completas (ver registro acima). Com 2 execuções, nano-harness não atinge esse nível nas condições testadas. Ainda falta a r3 para completar o protocolo.
