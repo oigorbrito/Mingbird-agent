@@ -119,3 +119,19 @@ Configuração: `nano run "<task>" --base-url http://127.0.0.1:11434/v1 --model 
 - Nas três, a parada foi por erro, não por conclusão verificada.
 - A regra de arredondamento comercial (regra 5) falhou nas r1 e r3 e nem chegou a ser tratada na r2.
 - Padrão observado, ainda hipótese: todas as paradas ocorreram entre a 7ª e a 11ª iteração, com o contexto crescendo a cada passo (in de ~17k a ~35k). Não isolamos a causa.
+
+## Comparação fechada — tarefa de pedidos, FrogNano Q4_K_M via Ollama (mesmos testes ocultos)
+
+| Harness | Execução | Visíveis | Ocultos | Situação |
+|---|---|---|---|---|
+| Mingbird | r1 | 7/7 | 4/4 | completa (994 s) |
+| Mingbird | r2 | 7/7 | 4/4 | completa (1971 s) |
+| Mingbird | r3 | 7/7 | 4/4 | completa (1098 s) |
+| nano-harness | r1 | 7/7 | 3/4 | erro: 3 turnos vazios |
+| nano-harness | r2 | 6/7 | 1/4 | erro 500: JSON inválido em `edit_file` |
+| nano-harness | r3 | 7/7 | 3/4 | erro 500: template sem consulta |
+
+- Mingbird: 3/3 execuções completas, com a regra de arredondamento aplicada em todas (4/4 ocultos). Registro de hash dos testes igual ao original.
+- nano-harness: 0/3 execuções completas. A regra 5 falhou em r1 e r3; em r2 nem foi alcançada.
+- Limites: 3 execuções por harness, só na tarefa de pedidos. Não verifiquei se a configuração de contexto e temperatura do Mingbird é idêntica à do nano-harness. Reservas e frete não foram testados com o nano-harness.
+- Conclusão nesta condição: o Mingbird foi superior ao nano-harness para o FrogNano neste PC. A diferença vem das paradas por erro do nano-harness, não só de qualidade de código.
