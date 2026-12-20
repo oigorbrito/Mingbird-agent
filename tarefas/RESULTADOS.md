@@ -105,3 +105,17 @@ Configuração: `nano run "<task>" --base-url http://127.0.0.1:11434/v1 --model 
 - r2: corrigiu só `add()`. `desconto.py` ficou com `>` e falharam 3 dos 4 ocultos. O erro de JSON na chamada de `edit_file` interrompeu a execução.
 - Padrão: as duas execuções terminaram em erro de parada, não em conclusão verificada. Ambas usaram o mesmo caminho de chamada estruturada de ferramenta que já tinha falhado com o mini-swe-agent.
 - Comparação: Mingbird, pedidos 3/3 execuções completas (ver registro acima). Com 2 execuções, nano-harness não atinge esse nível nas condições testadas. Ainda falta a r3 para completar o protocolo.
+
+**r3 (mesma configuração):** visíveis 7/7 (aprovados já na iteração 6); ocultos 3/4, falhou `test_arredondamento_comercial_meio_sobe` (0,12 em vez de 0,13, `round()` mantido em `pedido.py`). Parada: `error` após 8 iterações, `InternalServerError 500`, `Jinja Exception: No user query found in messages` (in=21396).
+
+**Resumo das três execuções do nano-harness (pedidos):**
+
+| Execução | Visíveis | Ocultos | Parada |
+|---|---|---|---|
+| r1 | 7/7 | 3/4 | erro: 3 turnos vazios |
+| r2 | 6/7 | 1/4 | erro 500: JSON inválido em `edit_file` |
+| r3 | 7/7 | 3/4 | erro 500: template Jinja sem consulta do usuário |
+
+- Nas três, a parada foi por erro, não por conclusão verificada.
+- A regra de arredondamento comercial (regra 5) falhou nas r1 e r3 e nem chegou a ser tratada na r2.
+- Padrão observado, ainda hipótese: todas as paradas ocorreram entre a 7ª e a 11ª iteração, com o contexto crescendo a cada passo (in de ~17k a ~35k). Não isolamos a causa.
