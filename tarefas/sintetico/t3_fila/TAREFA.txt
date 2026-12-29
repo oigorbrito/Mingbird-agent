@@ -1,0 +1,7 @@
+Implemente a classe Fila em fila.py com os métodos:
+- push(item, prioridade): adiciona o item.
+- pop(): remove e retorna o item de MAIOR prioridade (número maior = mais prioritário).
+Regras:
+1. Empates de prioridade saem na ordem de chegada (FIFO).
+2. pop() em fila vazia levanta IndexError.
+Corrija o arquivo para que todos os testes passem. Rode pytest.

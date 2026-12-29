@@ -1,0 +1,5 @@
+Implemente media(xs) em media.py: média aritmética da lista de números, arredondada para 2 casas.
+Regras:
+1. Arredondamento comercial: a metade sobe (0,125 vira 0,13; 0,124 vira 0,12).
+2. Lista vazia levanta ValueError.
+Corrija o arquivo para que todos os testes passem. Rode pytest.

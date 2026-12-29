@@ -1,0 +1,6 @@
+Implemente converter_data(texto) em datas.py: converte "DD/MM/AAAA" para "AAAA-MM-DD".
+Regras:
+1. Dia deve estar entre 1 e o último dia do mês (considere anos bissextos); senão ValueError.
+2. Mês deve estar entre 1 e 12; senão ValueError.
+3. Formato fora de DD/MM/AAAA levanta ValueError.
+Corrija o arquivo para que todos os testes passem. Rode pytest.

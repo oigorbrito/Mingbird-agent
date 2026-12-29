@@ -135,3 +135,31 @@ Configuração: `nano run "<task>" --base-url http://127.0.0.1:11434/v1 --model 
 - nano-harness: 0/3 execuções completas. A regra 5 falhou em r1 e r3; em r2 nem foi alcançada.
 - Limites: 3 execuções por harness, só na tarefa de pedidos. Não verifiquei se a configuração de contexto e temperatura do Mingbird é idêntica à do nano-harness. Reservas e frete não foram testados com o nano-harness.
 - Conclusão nesta condição: o Mingbird foi superior ao nano-harness para o FrogNano neste PC. A diferença vem das paradas por erro do nano-harness, não só de qualidade de código.
+
+## Conjunto sintético — little-coder 1.21.0 e itsy 0.2.17 com FrogNano Q4_K_M via Ollama (sandbox, CPU)
+
+Material: `tarefas/sintetico/` (3 tarefas com `TAREFA.txt`, código inicial com defeito, testes visíveis e `ocultos/`), executor `tarefas/sintetico/run_conjunto.sh`, dados brutos em `tarefas/sintetico/resultados.csv`.
+
+Configuração: Ollama 0.40.25 em CPU (4 núcleos, 15 GB), `OLLAMA_CONTEXT_LENGTH=16384` (com o padrão de 4096 o little-coder falha na primeira chamada, prompt de ~5,3k tokens), tempo limite de 1500 s por execução, 3 execuções por célula.
+
+Critério de sucesso: saída normal (exit 0) e todos os testes visíveis e ocultos aprovados.
+
+| Ferramenta | Sucesso | Timeout | Saiu normal com ocultos falhando | Mediana |
+|---|---|---|---|---|
+| little-coder | 6/9 | 2 (t3_fila r1 e r3, ambas com os testes já aprovados) | 1 (t1_media r2) | 1373 s |
+| itsy | 7/9 | 1 (t3_fila r1, com 2 de 3 visíveis falhando) | 1 (t1_media r2) | 251 s |
+
+Por tarefa:
+- t1_media (arredondamento comercial e lista vazia): 5/6 execuções aprovadas nas duas ferramentas. A falha nas duas, na r2, foi a mesma: a regra "a metade sobe" não foi aplicada, e o agente terminou normalmente. É o mesmo defeito observado com o FrogNano na tarefa de pedidos.
+- t2_datas (validação de data e ano bissexto): 3/3 nas duas ferramentas.
+- t3_fila (prioridade com desempate FIFO): little-coder 1/3, itsy 2/3. Os dois timeouts do little-coder deixaram os testes aprovados mas não concluíram dentro do limite; o timeout do itsy veio com a tarefa ainda incorreta.
+
+Leitura cuidadosa:
+- A diferença total (6/9 contra 7/9) é pequena para 9 execuções por ferramenta, e não justifica afirmar superioridade de uma sobre a outra.
+- O tempo é bem diferente: a mediana do little-coder é cerca de cinco vezes a do itsy. Isso pesa para uso em máquina fraca.
+- Os dois timeouts do little-coder são de conclusão, não de correção: o código passou nos testes.
+- Tarefas triviais e CPU no sandbox: estes resultados não substituem os testes na máquina do usuário.
+
+Observações de ambiente:
+- O Ollama do sandbox caiu duas vezes durante a bateria. O driver de retomada refez a execução interrompida e pulou as que já tinham linha no CSV.
+- Na primeira tentativa do itsy, a falha de conexão veio do servidor parado, não do harness.
