@@ -1,0 +1,684 @@
+{
+  "schema": "podium7.extraction-gold.v1",
+  "datasetVersion": "inmetro-pbev-2026-page1-candidate-2-rascunho",
+  "status": "CANDIDATE_PENDING_OWNER_REVIEW",
+  "source": {
+    "documentPage": 1,
+    "rawContentSha256": "cb8ab26789b75a596f75ebf5f6454f30950d31ff8fff1de99ad56a502679db2b"
+  },
+  "fields": [
+    "category",
+    "make",
+    "model",
+    "variant",
+    "motor",
+    "propulsion_type",
+    "transmission"
+  ],
+  "note": "Linhas transcritas visualmente e confirmadas pelo usuario. Lote 3 de Medio (ONIX PLUS, 10 linhas) excluido por nao estar conferido. 15 linhas finais de Medio nao transcritas.",
+  "cases": [
+    {
+      "id": "pbev-2026-p1-byd-dolphin-mini-gs-ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto BYD DOLPHIN MINI GS EV' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "BYD",
+        "model": "DOLPHIN MINI",
+        "variant": "GS EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-dolphin-mini-gs-5-ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto BYD DOLPHIN MINI GS 5 EV' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "BYD",
+        "model": "DOLPHIN MINI",
+        "variant": "GS 5 EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-dolphin-mini-gl-5-ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto BYD DOLPHIN MINI GL 5 EV' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "BYD",
+        "model": "DOLPHIN MINI",
+        "variant": "GL 5 EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A-1"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-500e-icon-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto FIAT 500E ICON' motor ELÉTRICO",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "FIAT",
+        "model": "500E",
+        "variant": "ICON",
+        "motor": "ELÉTRICO",
+        "propulsion_type": "Elétrico",
+        "transmission": "A-1"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-mobi-trekking-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto FIAT MOBI TREKKING' motor 1.0-6V",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "FIAT",
+        "model": "MOBI",
+        "variant": "TREKKING",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-mobi-like-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto FIAT MOBI LIKE' motor 1.0-6V",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "FIAT",
+        "model": "MOBI",
+        "variant": "LIKE",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-jac-e-js1-e-js1-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto JAC e-JS1 e-JS1' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "JAC",
+        "model": "e-JS1",
+        "variant": "e-JS1",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A-1"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-jac-e-js1-e-js1-ext-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto JAC e-JS1 e-JS1 EXT' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "JAC",
+        "model": "e-JS1",
+        "variant": "e-JS1 EXT",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A-1"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-renault-e-kwid-intens-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Sub Compacto RENAULT E-KWID INTENS' motor Elétrico",
+      "expected": {
+        "category": "Sub Compacto",
+        "make": "RENAULT",
+        "model": "E-KWID",
+        "variant": "INTENS",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-argo-1-0-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto FIAT ARGO 1.0' motor 1.0-6V",
+      "expected": {
+        "category": "Compacto",
+        "make": "FIAT",
+        "model": "ARGO",
+        "variant": "1.0",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-argo-drive-1-0-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto FIAT ARGO DRIVE 1.0' motor 1.0-6V",
+      "expected": {
+        "category": "Compacto",
+        "make": "FIAT",
+        "model": "ARGO",
+        "variant": "DRIVE 1.0",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-fiat-argo-drive-1-3-at-1-3-8v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto FIAT ARGO DRIVE 1.3 AT' motor 1.3-8V",
+      "expected": {
+        "category": "Compacto",
+        "make": "FIAT",
+        "model": "ARGO",
+        "variant": "DRIVE 1.3 AT",
+        "motor": "1.3-8V",
+        "propulsion_type": "Combustão",
+        "transmission": "CVT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-hyundai-hb20-sense-1-0-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto Hyundai HB20 Sense' motor 1.0-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "Hyundai",
+        "model": "HB20",
+        "variant": "Sense",
+        "motor": "1.0-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-hyundai-hb20-comfort-1-0-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto Hyundai HB20 Comfort' motor 1.0-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "Hyundai",
+        "model": "HB20",
+        "variant": "Comfort",
+        "motor": "1.0-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-hyundai-hb20-limited-1-0-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto Hyundai HB20 Limited' motor 1.0-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "Hyundai",
+        "model": "HB20",
+        "variant": "Limited",
+        "motor": "1.0-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-hyundai-hb20-limited-1-0-12v-t",
+      "evidenceLocator": "documentPage=1; table row 'Compacto Hyundai HB20 Limited' motor 1.0-12V T",
+      "expected": {
+        "category": "Compacto",
+        "make": "Hyundai",
+        "model": "HB20",
+        "variant": "Limited",
+        "motor": "1.0-12V T",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-hyundai-hb20-platinum-1-0-12v-t",
+      "evidenceLocator": "documentPage=1; table row 'Compacto Hyundai HB20 Platinum' motor 1.0-12V T",
+      "expected": {
+        "category": "Compacto",
+        "make": "Hyundai",
+        "model": "HB20",
+        "variant": "Platinum",
+        "motor": "1.0-12V T",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-e-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper E' motor Elétrico",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "E",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-se-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper SE' motor Elétrico",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "SE",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-jcw-3p-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI JCW 3P' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "JCW",
+        "variant": "3P",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-s-cabrio-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper S CABRIO' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "S CABRIO",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-jcw-cabrio-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI JCW CABRIO' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "JCW",
+        "variant": "CABRIO",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-jcw-e-3p-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI JCW-E 3P' motor Elétrico",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "JCW-E",
+        "variant": "3P",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "A"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-s-3p-exclusive-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper S 3P EXCLUSIVE' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "S 3P EXCLUSIVE",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-s-3p-sport-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper S 3P SPORT' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "S 3P SPORT",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-mini-cooper-s-3p-top-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto MINI Cooper S 3P TOP' motor 2.0 - 16V",
+      "expected": {
+        "category": "Compacto",
+        "make": "MINI",
+        "model": "Cooper",
+        "variant": "S 3P TOP",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-active-mt-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 ACTIVE MT' motor 1.0-6V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "ACTIVE MT",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-activ-t200-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 ACTIV T200' motor 1.0T-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "ACTIV T200",
+        "motor": "1.0T-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "CVT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-style-mt-1-0-6v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 STYLE MT' motor 1.0-6V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "STYLE MT",
+        "motor": "1.0-6V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-5"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-allur-t200-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 ALLUR T200' motor 1.0T-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "ALLUR T200",
+        "motor": "1.0T-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "CVT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-gt-t200-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 GT T200' motor 1.0T-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "GT T200",
+        "motor": "1.0T-12V",
+        "propulsion_type": "Combustão",
+        "transmission": "CVT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-208-gt-hybrid-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT 208 GT HYBRID' motor 1.0T-12V",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "208",
+        "variant": "GT HYBRID",
+        "motor": "1.0T-12V",
+        "propulsion_type": "Híbrido",
+        "transmission": "CVT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-peugeot-e-208-gt-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Compacto PEUGEOT E-208 GT' motor ELÉTRICO",
+      "expected": {
+        "category": "Compacto",
+        "make": "PEUGEOT",
+        "model": "E-208",
+        "variant": "GT",
+        "motor": "ELÉTRICO",
+        "propulsion_type": "Elétrico",
+        "transmission": "A-1"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-audi-a3-spotback-peformance-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Médio AUDI A3 Spotback Peformance' motor 2.0 - 16V",
+      "expected": {
+        "category": "Médio",
+        "make": "AUDI",
+        "model": "A3 Spotback",
+        "variant": "Peformance",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "DCT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-audi-a3-spotback-performance-black-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Médio AUDI A3 Spotback Performance Black' motor 2.0 - 16V",
+      "expected": {
+        "category": "Médio",
+        "make": "AUDI",
+        "model": "A3 Spotback",
+        "variant": "Performance Black",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "DCT-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-bmw-m135-xdrive-2-0-16v",
+      "evidenceLocator": "documentPage=1; table row 'Médio BMW M135 xDrive' motor 2.0 - 16V",
+      "expected": {
+        "category": "Médio",
+        "make": "BMW",
+        "model": "M135",
+        "variant": "xDrive",
+        "motor": "2.0 - 16V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-7"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-dolphin-gs-180ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Médio BYD DOLPHIN GS 180EV' motor Elétrico",
+      "expected": {
+        "category": "Médio",
+        "make": "BYD",
+        "model": "DOLPHIN",
+        "variant": "GS 180EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-dolphin-plus-310ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Médio BYD DOLPHIN PLUS 310EV' motor Elétrico",
+      "expected": {
+        "category": "Médio",
+        "make": "BYD",
+        "model": "DOLPHIN",
+        "variant": "PLUS 310EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-dolphin-se-290ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Médio BYD DOLPHIN SE 290EV' motor Elétrico",
+      "expected": {
+        "category": "Médio",
+        "make": "BYD",
+        "model": "DOLPHIN",
+        "variant": "SE 290EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-byd-yuan-pro-gs-290ev-eletrico",
+      "evidenceLocator": "documentPage=1; table row 'Médio BYD YUAN PRO GS 290EV' motor Elétrico",
+      "expected": {
+        "category": "Médio",
+        "make": "BYD",
+        "model": "YUAN PRO",
+        "variant": "GS 290EV",
+        "motor": "Elétrico",
+        "propulsion_type": "Elétrico",
+        "transmission": "N.A."
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-ltz-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX LTZ' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "LTZ",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-premier-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX PREMIER' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "PREMIER",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-rs-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX RS' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "RS",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-mt-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX MT' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "MT",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-lt-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX LT' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "LT",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-mt-1-0-12-v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX MT' motor 1.0 - 12 V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "MT",
+        "motor": "1.0 - 12 V",
+        "propulsion_type": "Combustão",
+        "transmission": "M-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-at-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX AT' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "AT",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-10tat-hb-alc-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX 10TAT HB ALC' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "10TAT HB ALC",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-10tat-lt1-alc-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX 10TAT LT1 ALC' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "10TAT LT1 ALC",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-10tat-ltz-alc-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX 10TAT LTZ ALC' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "10TAT LTZ ALC",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    },
+    {
+      "id": "pbev-2026-p1-chevrolet-onix-10tat-pr2-alc-1-0t-12v",
+      "evidenceLocator": "documentPage=1; table row 'Médio CHEVROLET ONIX 10TAT PR2 ALC' motor 1.0T - 12V",
+      "expected": {
+        "category": "Médio",
+        "make": "CHEVROLET",
+        "model": "ONIX",
+        "variant": "10TAT PR2 ALC",
+        "motor": "1.0T - 12V",
+        "propulsion_type": "Combustão",
+        "transmission": "A-6"
+      }
+    }
+  ]
+}
