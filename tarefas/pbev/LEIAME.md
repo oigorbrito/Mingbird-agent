@@ -24,7 +24,7 @@ ollama pull qwen3.5:4b
 ollama pull gemma4:e4b
 ollama pull ministral-3:8b
 ollama pull granite4.2:8b
-ollama pull lfm2.5:8b-a1b
+ollama pull lfm2.5:8b-a1b-q4_K_M
 ollama pull qwen3.5:9b
 ```
 No WSL:
@@ -34,7 +34,7 @@ git fetch origin claude/gracious-allen-xyjij3
 rm -rf ~/pbev_src && mkdir -p ~/pbev_src
 git archive FETCH_HEAD tarefas/pbev | tar -x -C ~/pbev_src
 mkdir -p ~/pbev
-for m in qwen3.5:4b gemma4:e4b ministral-3:8b granite4.2:8b lfm2.5:8b-a1b qwen3.5:9b; do
+for m in qwen3.5:4b gemma4:e4b ministral-3:8b granite4.2:8b lfm2.5:8b-a1b-q4_K_M qwen3.5:9b; do
   python3 ~/pbev_src/tarefas/pbev/run_bateria.py "$m" "$HOME/pbev/$(echo $m | tr ':/' '__').csv" --reps 3
 done
 python3 ~/pbev_src/tarefas/pbev/resumo.py ~/pbev
